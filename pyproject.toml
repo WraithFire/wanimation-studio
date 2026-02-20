@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmd-wan"
+dynamic = ["version", "dependencies"]
+description = "Python library for PMD: Explorers of Sky WAN sprite file handling"
+readme = "docs/README.md"
+license = {text = "GPL-3.0"}
+requires-python = ">=3.9"
+
+[tool.setuptools.dynamic]
+version = {attr = "pmd_wan.common.CURRENT_VERSION"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["pmd_wan*"]
